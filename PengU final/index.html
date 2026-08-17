@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PengUtensils | Brand Manual</title>
+    
+    <!-- Fonts: DynaPuff for headings, Fredoka for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400;600;700&family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mint: '#45E3B3',
+                        sunny: '#FFD214',
+                        cream: '#FFFDD0',
+                        charcoal: '#2B2D2F',
+                        orange: '#FF6B35',
+                    },
+                    fontFamily: {
+                        heading: ['DynaPuff', 'cursive'],
+                        body: ['Fredoka', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neo': '8px 8px 0px 0px #2B2D2F',
+                        'neo-hover': '12px 12px 0px 0px #2B2D2F',
+                        'neo-sm': '4px 4px 0px 0px #2B2D2F',
+                        'spotlight': '0 0 100px 30px #FFD214',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --mint: #45E3B3;
+            --sunny: #FFD214;
+            --cream: #FFFDD0;
+            --charcoal: #2B2D2F;
+            --orange: #FF6B35;
+        }
+
+        /* Hide default cursor on fine pointer (desktop) devices */
+        @media (pointer: fine) {
+            body, a, button, .clickable, .menu-circle, .focus-card {
+                cursor: none !important;
+            }
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            font-family: 'Fredoka', sans-serif;
+            transition: background-color 0.8s ease;
+        }
+
+        body.locked { overflow: hidden; }
+
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'DynaPuff', cursive;
+        }
+
+        /* --- Custom Cursor --- */
+        #custom-cursor-dot {
+            position: fixed; top: 0; left: 0;
+            width: 16px; height: 16px;
+            background-color: var(--sunny);
+            border: 3px solid var(--charcoal);
+            border-radius: 50%;
+            pointer-events: none; z-index: 10000;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out, background-color 0.2s;
+        }
+        #custom-cursor-ring {
+            position: fixed; top: 0; left: 0;
+            width: 36px; height: 36px;
+            background-color: transparent;
+            border: 3px solid var(--orange);
+            border-radius: 50%;
+            pointer-events: none; z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.2s ease-out, width 0.2s, height 0.2s;
+        }
+        body.cursor-hover #custom-cursor-dot {
+            transform: translate(-50%, -50%) scale(1.5);
+            background-color: var(--mint);
+        }
+        body.cursor-hover #custom-cursor-ring {
+            width: 48px; height: 48px;
+            border-color: var(--mint);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        body.cursor-click #custom-cursor-dot { transform: translate(-50%, -50%) scale(0.8); }
+        body.cursor-click #custom-cursor-ring { transform: translate(-50%, -50%) scale(0.9); width: 24px; height: 24px; }
+
+        /* Background Patterns */
+        .bg-pattern-dots { background-image: radial-gradient(var(--charcoal) 2px, transparent 2px); background-size: 30px 30px; }
+        .bg-pattern-checkers { background-image: repeating-linear-gradient(45deg, var(--mint) 25%, transparent 25%, transparent 75%, var(--mint) 75%, var(--mint)), repeating-linear-gradient(45deg, var(--mint) 25%, var(--cream) 25%, var(--cream) 75%, var(--mint) 75%, var(--mint)); background-position: 0 0, 20px 20px; background-size: 40px 40px; }
+        .bg-pattern-stripes { background: repeating-linear-gradient(-45deg, var(--sunny), var(--sunny) 20px, var(--orange) 20px, var(--orange) 40px); }
+        .bg-pattern-footprints { background-image: radial-gradient(var(--cream) 3px, transparent 3px); background-size: 50px 50px; opacity: 0.8; }
+        .bg-sparkle { background-image: radial-gradient(circle at 50% 50%, var(--mint) 10%, transparent 20%), radial-gradient(circle at 80% 20%, var(--orange) 10%, transparent 20%), radial-gradient(circle at 20% 80%, var(--cream) 10%, transparent 20%); background-size: 100px 100px; animation: sparkle 4s linear infinite; }
+
+        @keyframes slideUpOut { to { transform: translateY(-100%); } }
+        .intro-exit { animation: slideUpOut 0.8s cubic-bezier(0.85, 0, 0.15, 1) forwards; }
+        @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+        .animate-marquee { display: inline-block; white-space: nowrap; animation: marquee 10s linear infinite; }
+        @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .animate-spin-slow { animation: spin-slow 15s linear infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        @keyframes float-fast { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.05); } }
+        .animate-float-fast { animation: float-fast 2s ease-in-out infinite; }
+        @keyframes wiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+        .animate-wiggle { animation: wiggle 0.5s ease-in-out infinite; }
+        @keyframes sparkle { 0% { transform: scale(0.8) rotate(0deg); opacity: 0.5; } 50% { transform: scale(1.2) rotate(180deg); opacity: 1; } 100% { transform: scale(0.8) rotate(360deg); opacity: 0.5; } }
+
+        /* Animation utilities for observers */
+        .anim-target { transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .anim-hidden { opacity: 0; transform: translateY(30px); }
+        .anim-visible { opacity: 1; transform: translateY(0); }
+        .anim-pop-hidden { opacity: 0; transform: scale(0.5); }
+        .anim-pop-visible { opacity: 1; transform: scale(1); }
+
+        .neo-border { border: 4px solid var(--charcoal); }
+        .menu-circle { transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .menu-circle:hover { transform: translate(-4px, -4px) scale(1.05); box-shadow: 12px 12px 0px 0px var(--charcoal); z-index: 50; }
+        .menu-circle:active { transform: translate(2px, 2px); box-shadow: 4px 4px 0px 0px var(--charcoal); }
+        
+        .section-box { position: relative; overflow: hidden; border: 6px solid var(--charcoal); box-shadow: 16px 16px 0px 0px var(--charcoal); margin-bottom: 4rem; border-radius: 2rem; padding: 3rem; background-color: transparent; }
+        @media (max-width: 768px) { .section-box { padding: 1.5rem; border-radius: 1rem; } }
+
+        /* V12 Hero Roam Animations */
+        @keyframes roam-left {
+            0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1) scaleX(-1); }
+            25% { transform: translate(-30vw, -20vh) rotate(-15deg) scale(1.1) scaleX(-1); }
+            50% { transform: translate(10vw, -40vh) rotate(20deg) scale(1.2) scaleX(-1); }
+            75% { transform: translate(30vw, 10vh) rotate(-10deg) scale(1.1) scaleX(-1); }
+        }
+        @keyframes roam-right {
+            0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            25% { transform: translate(30vw, -30vh) rotate(15deg) scale(1.1); }
+            50% { transform: translate(-20vw, 20vh) rotate(-20deg) scale(1.2); }
+            75% { transform: translate(-40vw, -10vh) rotate(10deg) scale(1.1); }
+        }
+        .animate-roam-left { animation: roam-left 3s ease-in-out; }
+        .animate-roam-right { animation: roam-right 3s ease-in-out; }
+
+        /* Typewriter Cursor */
+        .typing-cursor::after { content: '|'; animation: blink 1s step-end infinite; color: var(--orange); margin-left: 2px; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Modals & Focus Popups */
+        .modal-overlay { background-color: rgba(43, 45, 47, 0.8); backdrop-filter: blur(4px); }
+        @keyframes modal-bounce { 0% { transform: scale(0.5); opacity: 0; } 60% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes modal-waddle { 0% { transform: scale(0.5) rotate(-20deg); opacity: 0; } 50% { transform: scale(1.1) rotate(10deg); opacity: 1; } 75% { transform: scale(0.95) rotate(-5deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+        .animate-modal-bounce { animation: modal-bounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .animate-modal-waddle { animation: modal-waddle 0.6s ease-out forwards; }
+        
+        /* Shared popup class for Typography and Target Audience Brackets */
+        .typo-focus-active {
+            position: fixed !important; top: 50% !important; left: 50% !important;
+            transform: translate(-50%, -50%) scale(1.1) !important; z-index: 9999 !important;
+            box-shadow: 24px 24px 0px 0px var(--charcoal), 0 0 0 100vmax rgba(43,45,47,0.8) !important;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+            width: 90vw !important; max-width: 600px !important; margin: 0 !important;
+            cursor: default !important;
+        }
+
+        /* Core Values Penguins */
+        @keyframes penguWaddleInLeft {
+            0% { transform: translateX(-150%) translateY(20px) rotate(-15deg) scale(0.8); opacity: 0; }
+            20% { transform: translateX(-100%) translateY(-10px) rotate(10deg) scale(0.9); opacity: 1; }
+            40% { transform: translateX(-50%) translateY(10px) rotate(-10deg) scale(0.95); }
+            60% { transform: translateX(-25%) translateY(-5px) rotate(5deg) scale(1); }
+            80% { transform: translateX(-10%) translateY(5px) rotate(-5deg) scale(1); }
+            100% { transform: translateX(0) translateY(0) rotate(0deg) scale(1); opacity: 1; }
+        }
+        @keyframes penguWaddleInRight {
+            0% { transform: translateX(150%) translateY(20px) rotate(15deg) scale(0.8); opacity: 0; }
+            20% { transform: translateX(100%) translateY(-10px) rotate(-10deg) scale(0.9); opacity: 1; }
+            40% { transform: translateX(50%) translateY(10px) rotate(10deg) scale(0.95); }
+            60% { transform: translateX(25%) translateY(-5px) rotate(-5deg) scale(1); }
+            80% { transform: translateX(10%) translateY(5px) rotate(5deg) scale(1); }
+            100% { transform: translateX(0) translateY(0) rotate(0deg) scale(1); opacity: 1; }
+        }
+        @keyframes penguIdle { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-3px) rotate(2deg); } 75% { transform: translateY(-3px) rotate(-2deg); } }
+        .waddle-in-left { animation: penguWaddleInLeft 1.8s ease-out forwards; }
+        .waddle-in-right { animation: penguWaddleInRight 1.8s ease-out forwards; }
+        .idle-waddle { animation: penguIdle 3s ease-in-out infinite; }
+
+        /* Brand Personality Entrance */
+        @keyframes pop-burst { 0% { transform: scale(0.5); opacity: 0; box-shadow: 0 0 0 var(--sunny); } 50% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 40px var(--sunny); } 100% { transform: scale(1); opacity: 1; box-shadow: 8px 8px 0px 0px var(--charcoal); } }
+        @keyframes draw-doodle { 0% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); } 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
+        .animate-pop-burst { animation: pop-burst 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .doodle-line { position: absolute; bottom: 10px; left: 10px; width: 80%; height: 6px; background-color: var(--mint); border-radius: 4px; animation: draw-doodle 1s ease-out forwards; animation-delay: 0.5s; opacity: 0; animation-fill-mode: forwards; }
+
+        /* Audience Interactions */
+        @keyframes ring-fill { from { stroke-dasharray: 0 100; } to { stroke-dasharray: 75 100; } }
+        .animate-ring { animation: ring-fill 2s ease-out forwards; }
+        .spectrum-bar-fill { transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1); }
+
+        /* Mockup Effects */
+        @keyframes scoop { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(15deg) translateY(-10px) translateX(-5px); } }
+        .hover-scoop:hover { animation: scoop 1s ease-in-out infinite; }
+        @keyframes steam-rise { 0% { transform: translateY(0) scale(0.5); opacity: 0; } 50% { opacity: 0.7; } 100% { transform: translateY(-40px) scale(1.5); opacity: 0; } }
+        .steam-particle { position: absolute; top: -10px; left: 20%; width: 8px; height: 8px; background: var(--cream); border-radius: 50%; opacity: 0; }
+        .hover-steam:hover .steam-particle { animation: steam-rise 2s infinite ease-out; }
+        .hover-steam:hover .steam-particle:nth-child(2) { animation-delay: 0.5s; left: 40%; }
+        .hover-steam:hover .steam-particle:nth-child(3) { animation-delay: 1s; left: 60%; }
+        @keyframes spotlight-pulse { 0%, 100% { box-shadow: 0 0 60px 10px var(--sunny); } 50% { box-shadow: 0 0 100px 30px var(--sunny); } }
+        .egg-entrance { animation: float 4s infinite ease-in-out, spotlight-pulse 3s infinite ease-in-out; }
+        @keyframes antiClockwiseSpin { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+        .animate-anti-spin { animation: antiClockwiseSpin 15s linear infinite; }
+        
+        .tilt-card { transition: transform 0.1s; transform-style: preserve-3d; }
+    </style>
+</head>
+<body class="locked">
+    
+    <!-- Custom Cursor DOM -->
+    <div id="custom-cursor-ring" class="hidden sm:block"></div>
+    <div id="custom-cursor-dot" class="hidden sm:block"></div>
+
+    <div id="intro-overlay" class="fixed inset-0 z-[9999] bg-charcoal flex items-center justify-center overflow-hidden">
+        <video id="intro-video" class="w-full h-full object-cover" autoplay muted playsinline>
+            <source src="Landing Page starting animation.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Fixed Initialism Logo -->
+    <header class="fixed top-4 left-4 z-50 pointer-events-auto">
+        <a href="#menu-grid" class="clickable block w-20 h-20 md:w-24 md:h-24 bg-sunny neo-border rounded-xl shadow-neo flex items-center justify-center transform -rotate-6 hover:rotate-0 transition-transform animate-float">
+            <img src="Initialism.png" alt="PengUtensils Initialism" class="w-full h-full object-contain p-2" onerror="this.src='https://placehold.co/100x100/FFD214/2B2D2F?text=PU'">
+        </a>
+    </header>
+
+    <!-- Vertical Sidebar Navigation -->
+    <nav id="vertical-sidebar" class="fixed right-4 top-1/2 transform -translate-y-1/2 z-50 flex flex-col gap-3 bg-cream neo-border p-3 rounded-2xl shadow-neo transition-all duration-500 translate-x-[150%] opacity-0 pointer-events-none">
+        <a href="#name-logo" class="clickable w-12 h-12 rounded-full bg-mint neo-border shadow-neo-sm flex items-center justify-center text-charcoal hover:-translate-y-1 hover:bg-orange transition-all font-heading text-xl" title="Name & Logo">🐧</a>
+        <a href="#brand-story" class="clickable w-12 h-12 rounded-full bg-sunny neo-border shadow-neo-sm flex items-center justify-center text-charcoal hover:-translate-y-1 hover:bg-orange transition-all font-heading text-xl" title="Brand Story">📖</a>
+        <a href="#vision-mission" class="clickable w-12 h-12 rounded-full bg-orange neo-border shadow-neo-sm flex items-center justify-center text-cream hover:-translate-y-1 hover:bg-mint transition-all font-heading text-xl" title="Vision & Mission">👁️</a>
+        <a href="#brand-personality" class="clickable w-12 h-12 rounded-full bg-charcoal neo-border shadow-neo-sm flex items-center justify-center text-mint hover:-translate-y-1 hover:bg-sunny transition-all font-heading text-xl" title="Brand Personality">✨</a>
+        <a href="#color-palette" class="clickable w-12 h-12 rounded-full bg-cream neo-border shadow-neo-sm flex items-center justify-center text-charcoal hover:-translate-y-1 hover:bg-mint transition-all font-heading text-xl" title="Colour Palette">🎨</a>
+        <a href="#typography" class="clickable w-12 h-12 rounded-full bg-mint neo-border shadow-neo-sm flex items-center justify-center text-charcoal hover:-translate-y-1 hover:bg-orange transition-all font-heading text-xl" title="Typography">Aa</a>
+        <a href="#target-audience" class="clickable w-12 h-12 rounded-full bg-sunny neo-border shadow-neo-sm flex items-center justify-center text-charcoal hover:-translate-y-1 hover:bg-orange transition-all font-heading text-xl" title="Target Audience">🎯</a>
+        <a href="#product-mockups" class="clickable w-12 h-12 rounded-full bg-orange neo-border shadow-neo-sm flex items-center justify-center text-charcoal hover:-translate-y-1 hover:bg-mint transition-all font-heading text-xl" title="Product Mockups">🛍️</a>
+    </nav>
+
+    <!-- Top Marquee -->
+    <div class="fixed top-0 left-0 w-full bg-orange text-cream neo-border border-l-0 border-r-0 border-t-0 z-40 overflow-hidden h-10 flex items-center">
+        <div class="animate-marquee font-heading text-xl uppercase tracking-widest">
+            LET’S WADDLE TOGETHER, DISH BY DISH • LET’S WADDLE TOGETHER, DISH BY DISH • LET’S WADDLE TOGETHER, DISH BY DISH • LET’S WADDLE TOGETHER, DISH BY DISH •
+        </div>
+    </div>
+
+    <!-- Modals Container (Vision/Mission/Logo) -->
+    <div id="global-modal-overlay" class="fixed inset-0 z-[9000] modal-overlay hidden flex items-center justify-center opacity-0 transition-opacity duration-300 pointer-events-none">
+        <!-- Vision Content -->
+        <div id="modal-vision" class="hidden relative bg-cream neo-border border-8 p-8 md:p-12 rounded-3xl max-w-2xl text-center shadow-neo transform scale-50 opacity-0 pointer-events-auto">
+            <button class="modal-close absolute top-4 right-4 w-10 h-10 bg-orange text-cream font-heading text-2xl neo-border rounded-full hover:bg-charcoal hover:scale-110 transition-all">×</button>
+            <h3 class="text-4xl md:text-5xl font-heading text-mint bg-charcoal inline-block px-6 py-2 neo-border rounded-xl transform -rotate-2 mb-6">VISION</h3>
+            <p class="text-2xl md:text-3xl font-body text-charcoal font-medium leading-relaxed">"To make everyday cooking a more joyful, creative and exciting part of everyday life."</p>
+        </div>
+
+        <!-- Mission Content -->
+        <div id="modal-mission" class="hidden relative bg-cream neo-border border-8 p-8 md:p-12 rounded-3xl max-w-2xl text-center shadow-neo transform scale-50 opacity-0 pointer-events-auto">
+            <button class="modal-close absolute top-4 right-4 w-10 h-10 bg-mint text-charcoal font-heading text-2xl neo-border rounded-full hover:bg-charcoal hover:text-cream hover:scale-110 transition-all">×</button>
+            <h3 class="text-4xl md:text-5xl font-heading text-sunny bg-charcoal inline-block px-6 py-2 neo-border rounded-xl transform rotate-2 mb-6">MISSION</h3>
+            <p class="text-2xl md:text-3xl font-body text-charcoal font-medium leading-relaxed">"To create playful, practical kitchen tools that inspire people to cook, explore, and enjoy every dish."</p>
+        </div>
+
+        <!-- Logo Pop Content -->
+        <div id="modal-logo" class="hidden relative bg-sunny w-[90vw] max-w-lg aspect-square neo-border border-8 rounded-[3rem] flex flex-col items-center justify-center p-8 shadow-neo transform scale-50 opacity-0 pointer-events-auto cursor-pointer">
+            <div class="absolute inset-0 bg-sparkle rounded-[2.5rem]"></div>
+            <img src="Brand Logo.png" alt="PengUtensils Logo" class="w-full h-full object-contain animate-float-fast relative z-10" onerror="this.src='https://placehold.co/600x600/FFD214/2B2D2F?text=Logo'">
+        </div>
+    </div>
+
+    <main class="pt-20 px-4 md:px-8 max-w-[1600px] mx-auto">
+        
+        <!-- Hero Section -->
+        <section id="menu-section" class="min-h-screen flex flex-col items-center justify-center py-12 relative">
+            <div class="text-center mb-16 relative z-10 w-full flex flex-col items-center">
+                
+                <!-- Flanking Mascots -->
+                <img id="hero-mascot-left" src="Brand Mascot.png" alt="PengU Mascot Left" class="absolute top-[5%] -left-10 md:left-[5%] w-[48rem] h-[48rem] object-contain transform -scale-x-100 z-0 opacity-90 hidden lg:block pointer-events-none animate-wiggle">
+                
+                <img id="hero-mascot-right" src="Brand Mascot.png" alt="PengU Mascot Right" class="absolute top-[5%] -right-10 md:right-[5%] w-[48rem] h-[48rem] object-contain z-0 opacity-90 hidden lg:block pointer-events-none animate-wiggle">
+                
+                <!-- Main Brand Box (Mint) -->
+                <div id="hero-brand-box" class="clickable inline-block bg-mint neo-border border-[6px] shadow-neo p-6 rounded-3xl mt-8 relative z-10 transition-all duration-300 hover:-translate-y-2">
+                    <h1 class="font-heading text-charcoal leading-tight flex flex-col items-center">
+                        <img src="Brand Name.png" alt="PengUtensils" class="h-28 md:h-48 object-contain mb-2 border-2 border-charcoal rounded-lg p-1 bg-cream" onerror="this.src='https://placehold.co/800x200/FFFDD0/2B2D2F?text=PengUtensils'">
+                    </h1>
+                </div>
+
+                <!-- Labels Container -->
+                <div class="flex flex-col items-center relative z-20 gap-2 mt-4">
+                    <a href="#menu-grid" class="clickable text-mint neo-border bg-charcoal px-6 py-2 rounded-xl shadow-neo text-2xl md:text-4xl inline-block hover:scale-110 hover:-translate-y-1 transition-all duration-300 z-20">
+                        Brand Manual
+                    </a>
+                    
+                    <!-- Updated Tagline to navigate to grid -->
+                    <a id="waddle-box" href="#menu-grid" class="clickable relative z-10 block mt-2">
+                        <p class="text-2xl md:text-4xl font-heading text-charcoal bg-sunny inline-block px-6 py-2 neo-border rounded-full shadow-neo m-0 hover:-translate-y-2 hover:shadow-neo-hover transition-all duration-300">
+                            Let’s Waddle Together, Dish by Dish
+                        </p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10 w-full max-w-6xl relative z-10 scroll-mt-24">
+                <a href="#name-logo" class="clickable menu-circle aspect-square rounded-full bg-mint neo-border shadow-neo flex flex-col items-center justify-center text-center p-4 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-pattern-dots opacity-20 group-hover:animate-spin-slow"></div>
+                    <span class="font-heading text-2xl md:text-4xl text-charcoal relative z-10 group-hover:scale-110 transition-transform">Name<br>& Logo</span>
+                </a>
+                <a href="#brand-story" class="clickable menu-circle aspect-square rounded-full bg-sunny neo-border shadow-neo flex flex-col items-center justify-center text-center p-4 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-charcoal opacity-10 group-hover:scale-150 transition-transform rounded-full transform scale-0"></div>
+                    <span class="font-heading text-2xl md:text-3xl text-charcoal relative z-10 group-hover:-rotate-12 transition-transform">Brand<br>Story</span>
+                </a>
+                <a href="#vision-mission" class="clickable menu-circle aspect-square rounded-full bg-orange neo-border shadow-neo flex flex-col items-center justify-center text-center p-4 relative overflow-hidden group">
+                    <span class="font-heading text-xl md:text-3xl text-cream relative z-10 group-hover:animate-wiggle">Vision, Mission<br>& Values</span>
+                </a>
+                <a href="#brand-personality" class="clickable menu-circle aspect-square rounded-full bg-charcoal neo-border shadow-neo flex flex-col items-center justify-center text-center p-4 relative overflow-hidden group">
+                    <span class="font-heading text-xl md:text-3xl text-mint relative z-10 group-hover:scale-110 transition-transform">Brand<br>Personality</span>
+                </a>
+                <a href="#color-palette" class="clickable menu-circle aspect-square rounded-full bg-cream neo-border shadow-neo flex flex-col items-center justify-center text-center p-4 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-mint via-sunny to-orange opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <span class="font-heading text-xl md:text-3xl text-charcoal relative z-10">Colour<br>Palette</span>
+                </a>
+                <a href="#typography" class="clickable menu-circle aspect-square rounded-full bg-mint neo-border shadow-neo flex flex-col items-center justify-center text-center p-4 relative overflow-hidden group text-charcoal">
+                    <span class="font-heading text-3xl md:text-5xl mb-2">Aa</span>
+                    <span class="font-heading text-xl md:text-2xl relative z-10">Typography</span>
+                </a>
+                <a href="#target-audience" class="clickable menu-circle aspect-square rounded-full bg-sunny neo-border shadow-neo flex flex-col items-center justify-center text-center p-4 relative overflow-hidden group">
+                    <span class="font-heading text-xl md:text-3xl text-charcoal relative z-10 group-hover:animate-wiggle">Target<br>Audience</span>
+                </a>
+                <a href="#product-mockups" class="clickable menu-circle aspect-square rounded-full bg-orange neo-border shadow-neo flex flex-col items-center justify-center text-center p-4 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-pattern-stripes opacity-30 group-hover:animate-spin-slow"></div>
+                    <span class="font-heading text-xl md:text-3xl text-charcoal relative z-10 bg-cream px-2 py-1 neo-border rounded-lg transform rotate-6">Product<br>Mockups</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Name & Logo -->
+        <section id="name-logo" class="section-box bg-pattern-stripes !bg-opacity-30 bg-cream clickable-section">
+            <div class="absolute -top-10 -right-10 w-48 h-48 animate-float z-0 opacity-40 pointer-events-none">
+                <img src="Brand Mascot.png" alt="PengU Mascot" class="w-full h-full object-contain">
+            </div>
+
+            <div class="relative z-10 grid md:grid-cols-2 gap-10 items-center">
+                <div class="bg-cream p-8 neo-border rounded-[2rem] shadow-neo transform -rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all">
+                    <!-- Heading opens modal -->
+                    <h2 class="clickable text-5xl md:text-7xl font-heading text-charcoal mb-6 bg-mint inline-block px-4 py-2 neo-border rounded-2xl transform -rotate-2 hover:-rotate-1 transition-transform cursor-pointer" onclick="openModal('modal-logo')">Name & Logo</h2>
+                    <div class="bg-sunny neo-border rounded-xl p-4 inline-block transform rotate-1 mb-4 shadow-neo-sm">
+                        <h3 class="text-3xl font-heading text-charcoal m-0">Penguin + Utensils</h3>
+                    </div>
+                    <p class="text-xl md:text-2xl text-charcoal leading-relaxed font-body font-medium bg-white border-2 border-charcoal p-4 rounded-xl">
+                        PengUtensils blends the playfulness of a penguin with the excitement of cooking. The chef penguin logo represents playful guidance and creativity in the kitchen making the everyday chore of cooking an exciting one, dish at a time.
+                    </p>
+                </div>
+                <div class="flex justify-center items-center h-full">
+                    <!-- Image opens modal -->
+                    <div class="clickable bg-sunny w-full aspect-square neo-border rounded-[3rem] shadow-neo flex flex-col items-center justify-center p-4 transform rotate-3 hover:rotate-0 hover:-translate-y-2 hover:shadow-neo-hover transition-all duration-300 relative overflow-hidden" onclick="openModal('modal-logo')">
+                        <div class="absolute inset-0 bg-sparkle"></div>
+                        <img src="Brand Logo.png" alt="PengUtensils Logo" class="w-full h-full object-contain animate-float-fast relative z-10" onerror="this.src='https://placehold.co/600x600/FFD214/2B2D2F?text=Logo'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Story (Untouched v13 logic) -->
+        <section id="brand-story" class="section-box obs-section bg-pattern-checkers !bg-opacity-20 bg-mint relative">
+            <div class="absolute right-0 top-0 w-96 h-96 opacity-30 transform translate-x-1/4 -translate-y-1/4 z-0 pointer-events-none">
+                 <img src="Brand Mascot.png" alt="PengU Mascot" class="w-full h-full object-contain">
+            </div>
+            
+            <div class="absolute bottom-10 left-4 w-64 h-64 md:w-80 md:h-80 animate-wiggle z-20 pointer-events-none hidden md:block">
+                 <img src="Brand Mascot.png" alt="PengU Mascot" class="w-full h-full object-contain">
+            </div>
+
+            <div class="text-center w-full mb-8 relative z-10">
+                <h2 class="anim-target anim-hidden text-5xl md:text-7xl font-heading text-cream bg-charcoal inline-block px-6 py-2 neo-border rounded-2xl transform rotate-2">Brand Story</h2>
+            </div>
+
+            <div class="relative z-10 bg-cream p-8 md:p-12 neo-border rounded-[2rem] shadow-neo transform rotate-1 md:ml-[300px] hover:-translate-y-2 hover:shadow-neo-hover transition-all duration-300">
+                <p id="bs-p1" class="text-xl md:text-3xl text-charcoal leading-relaxed font-body font-medium mb-6 text-left min-h-[100px] md:min-h-[80px]" data-text="PengUtensils was created to make everyday cooking feel less like a chore and more like a creative adventure. We saw that many kitchen tools were practical but uninspiring and mundane, making creativity boring and complicated."></p>
+                
+                <p id="bs-p2" class="text-xl md:text-3xl text-charcoal leading-relaxed font-body font-medium mb-6 text-left min-h-[80px] md:min-h-[60px]" data-text="So, we brought together the warmth of a penguin, the spirit of a cheerful chef, and thoughtfully designed utensils made for real kitchens."></p>
+                
+                <p id="bs-p3-box" class="text-xl md:text-3xl text-charcoal leading-relaxed font-body font-medium bg-sunny p-6 neo-border rounded-xl transform -rotate-1 shadow-neo-sm text-left">
+                    <span id="bs-p3-prefix" class="hidden">Our purpose is simple: <span class="font-heading text-cream bg-charcoal px-3 py-1 rounded-xl neo-border shadow-sm transform -rotate-2 inline-block mt-1 mb-1">to add personality, ease, and excitement to every dish.</span> </span>
+                    <span id="bs-p3" class="inline" data-text="PengUtensils creates playful, dependable kitchen companions that inspire people to explore, experiment, and enjoy the process. Because great meals are not only made with ingredients and utensils… they are made with joy, one waddle at a time."></span>
+                </p>
+            </div>
+        </section>
+
+        <!-- Vision & Mission (Untouched v13 logic) -->
+        <section id="vision-mission" class="section-box obs-section bg-charcoal text-cream relative">
+             <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] opacity-10 animate-spin-slow pointer-events-none">
+                 <img src="Brand Mascot.png" alt="PengU Mascot" class="w-full h-full object-contain">
+             </div>
+
+            <div class="relative z-10">
+                <div class="w-full text-center mb-12">
+                    <h2 class="anim-target anim-hidden text-5xl md:text-7xl font-heading text-charcoal bg-sunny inline-block px-6 py-2 neo-border rounded-2xl transform -rotate-2 hover:-rotate-1 transition-transform">Vision & Mission</h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-16">
+                    <div class="clickable bg-orange p-8 neo-border rounded-2xl shadow-neo transform rotate-2 hover:-rotate-1 hover:-translate-y-2 hover:shadow-neo-hover transition-all duration-300 cursor-pointer flex items-center justify-center h-48" onclick="openModal('modal-vision', 'bounce')">
+                        <h3 class="text-5xl font-heading text-charcoal mb-0">Vision</h3>
+                    </div>
+                    <div class="clickable bg-mint p-8 neo-border rounded-2xl shadow-neo transform -rotate-2 hover:rotate-1 hover:-translate-y-2 hover:shadow-neo-hover transition-all duration-300 cursor-pointer flex items-center justify-center h-48" onclick="openModal('modal-mission', 'waddle')">
+                        <h3 class="text-5xl font-heading text-charcoal mb-0">Mission</h3>
+                    </div>
+                </div>
+
+                <div class="w-full text-center mb-12 relative">
+                    <img id="cv-pengu-left" src="Brand Mascot.png" alt="PengU Mascot" class="absolute top-1/2 -translate-y-1/2 left-0 w-32 h-32 md:w-48 md:h-48 object-contain z-20 pointer-events-none opacity-0">
+                    <img id="cv-pengu-right" src="Brand Mascot.png" alt="PengU Mascot" class="absolute top-1/2 -translate-y-1/2 right-0 w-32 h-32 md:w-48 md:h-48 object-contain z-20 pointer-events-none opacity-0 transform -scale-x-100">
+                    
+                    <h2 class="anim-target anim-hidden text-5xl md:text-7xl font-heading text-charcoal bg-cream inline-block px-6 py-2 neo-border rounded-2xl transform rotate-2 hover:-rotate-1 transition-transform relative z-10">Core Values</h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
+                    <div class="clickable bg-cream text-charcoal p-6 neo-border rounded-2xl shadow-neo-sm transform rotate-1 hover:-translate-y-2 hover:shadow-neo transition-all duration-300">
+                        <h4 class="text-2xl font-heading mb-2 text-orange">Playful Creativity</h4>
+                        <p class="font-body text-lg font-medium">Making cooking fun and expressive.</p>
+                    </div>
+                    <div class="clickable bg-cream text-charcoal p-6 neo-border rounded-2xl shadow-neo-sm transform -rotate-1 hover:-translate-y-2 hover:shadow-neo transition-all duration-300">
+                        <h4 class="text-2xl font-heading mb-2 text-orange">Quality with Character</h4>
+                        <p class="font-body text-lg font-medium">Combining reliable function with joyful design.</p>
+                    </div>
+                    <div class="clickable bg-cream text-charcoal p-6 neo-border rounded-2xl shadow-neo-sm transform rotate-2 hover:-translate-y-2 hover:shadow-neo transition-all duration-300">
+                        <h4 class="text-2xl font-heading mb-2 text-orange">Curious Exploration</h4>
+                        <p class="font-body text-lg font-medium">Encouraging confidence to try something new.</p>
+                    </div>
+                    <div class="clickable bg-cream text-charcoal p-6 neo-border rounded-2xl shadow-neo-sm transform -rotate-2 hover:-translate-y-2 hover:shadow-neo transition-all duration-300">
+                        <h4 class="text-2xl font-heading mb-2 text-orange">Full of Character</h4>
+                        <p class="font-body text-lg font-medium">Bringing personality to every dish.</p>
+                    </div>
+                    <div class="clickable bg-cream text-charcoal p-6 neo-border rounded-2xl shadow-neo-sm transform rotate-1 hover:-translate-y-2 hover:shadow-neo transition-all duration-300">
+                        <h4 class="text-2xl font-heading mb-2 text-orange">Made to Create</h4>
+                        <p class="font-body text-lg font-medium">Inspiring confidence, curiosity, and creativity.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Personality (Untouched v13 logic) -->
+        <section id="brand-personality" class="section-box obs-section bg-sunny overflow-hidden">
+            <div class="absolute -top-16 right-20 w-40 h-40 animate-float z-0 opacity-50">
+                 <img src="Brand Mascot.png" alt="PengU Mascot" class="w-full h-full object-contain">
+            </div>
+
+            <div class="w-full text-center mb-16 relative z-10">
+                <h2 class="anim-target anim-hidden text-5xl md:text-7xl font-heading text-cream bg-orange inline-block px-6 py-2 neo-border rounded-2xl transform -rotate-3 shadow-neo hover:-rotate-1 transition-transform">Brand Personality</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+                <div class="bp-card clickable bg-cream p-8 neo-border rounded-3xl shadow-neo flex flex-col items-center text-center transform hover:-translate-y-4 hover:shadow-neo-hover transition-all duration-300 opacity-0" data-anim="waddle">
+                    <div class="bp-icon bg-mint text-charcoal font-heading text-4xl w-32 h-32 flex items-center justify-center rounded-full neo-border mb-6">Fun</div>
+                    <h3 class="text-4xl font-heading text-orange mb-4">Playful</h3>
+                    <p class="text-xl font-body font-medium text-charcoal">Inspired by the cheerful penguin mascot, reflecting a friendly, fun, and approachable brand image.</p>
+                </div>
+                <div class="bp-card clickable bg-charcoal p-8 neo-border rounded-3xl shadow-neo flex flex-col items-center text-center transform hover:-translate-y-4 hover:shadow-neo-hover transition-all duration-300 opacity-0" data-anim="pop">
+                    <div class="bp-icon bg-sunny text-charcoal font-heading text-4xl w-32 h-32 flex items-center justify-center rounded-full neo-border mb-6 relative">Wow!</div>
+                    <h3 class="text-4xl font-heading text-mint mb-4">Exciting</h3>
+                    <p class="text-xl font-body font-medium text-cream">Bright colours and energetic design bring enthusiasm to the kitchen, reflecting a lively and joyful image.</p>
+                </div>
+                <div class="bp-card clickable bg-cream p-8 neo-border rounded-3xl shadow-neo flex flex-col items-center text-center transform hover:-translate-y-4 hover:shadow-neo-hover transition-all duration-300 opacity-0 relative" data-anim="draw">
+                    <div class="bp-icon bg-orange text-charcoal font-heading text-3xl w-32 h-32 flex items-center justify-center rounded-full neo-border mb-6 z-10">Create</div>
+                    <h3 class="text-4xl font-heading text-orange mb-4 relative z-10">Creative</h3>
+                    <p class="text-xl font-body font-medium text-charcoal relative z-10">The chef-inspired identity encourages experimentation and self-expression, reflecting a brand made for imaginative cooking.</p>
+                    <div class="doodle-line"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Colour Palette (Untouched v13 logic) -->
+        <section id="color-palette" class="section-box bg-pattern-dots !bg-opacity-50 bg-cream transition-colors duration-700">
+             <div class="absolute bottom-5 right-5 w-48 h-48 animate-float-fast z-0">
+                <img src="Brand Mascot.png" alt="PengU Mascot" class="w-full h-full object-contain opacity-70">
+            </div>
+
+            <div class="relative z-10">
+                <div class="w-full text-center mb-8">
+                    <h2 class="text-5xl md:text-7xl font-heading text-charcoal bg-mint inline-block px-6 py-2 neo-border rounded-2xl transform rotate-2 shadow-neo hover:rotate-1 transition-transform">Colour Palette</h2>
+                </div>
+                
+                <div class="flex justify-center mb-12">
+                    <p class="text-2xl font-body font-bold text-charcoal bg-sunny p-6 neo-border rounded-xl transform -rotate-1 shadow-neo text-center max-w-4xl">
+                        This palette brings PengUtensils to life with freshness, joy, creativity, warmth, and playful character, perfectly reflecting our mission to make everyday cooking more exciting.
+                    </p>
+                </div>
+
+                <div class="w-full text-center mb-6">
+                    <h3 class="text-4xl font-heading text-cream bg-charcoal p-4 rounded-xl neo-border inline-block transform rotate-1">Primary Colours</h3>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-12 text-left">
+                    <div class="color-card clickable bg-cream p-6 rounded-3xl neo-border shadow-neo-sm transform -rotate-1 hover:-translate-y-2 hover:shadow-neo transition-all duration-300" data-color="#45E3B3">
+                        <div class="h-48 bg-mint neo-border rounded-2xl shadow-neo mb-6 flex items-center justify-center">
+                            <span class="font-heading text-charcoal text-2xl bg-cream px-3 py-1 rounded neo-border opacity-0 hover:opacity-100 transition-opacity">#45E3B3</span>
+                        </div>
+                        <div class="border-2 border-charcoal bg-white p-4 rounded-xl h-48">
+                            <h4 class="text-3xl font-heading text-charcoal mb-2">Mint Green</h4>
+                            <p class="font-body text-lg font-medium text-charcoal">Represents freshness, creativity, and a sense of ease. It gives the brand a modern, energetic feel while keeping the visual identity approachable.</p>
+                        </div>
+                    </div>
+                    <div class="color-card clickable bg-cream p-6 rounded-3xl neo-border shadow-neo-sm transform rotate-1 hover:-translate-y-2 hover:shadow-neo transition-all duration-300" data-color="#FFD214">
+                        <div class="h-48 bg-sunny neo-border rounded-2xl shadow-neo mb-6 flex items-center justify-center">
+                            <span class="font-heading text-charcoal text-2xl bg-cream px-3 py-1 rounded neo-border opacity-0 hover:opacity-100 transition-opacity">#FFD214</span>
+                        </div>
+                        <div class="border-2 border-charcoal bg-white p-4 rounded-xl h-48">
+                            <h4 class="text-3xl font-heading text-charcoal mb-2">Sunny Yellow</h4>
+                            <p class="font-body text-lg font-medium text-charcoal">Communicates happiness, optimism, and excitement. It adds energy and reflects the joy PengUtensils brings to cooking.</p>
+                        </div>
+                    </div>
+                    <div class="color-card clickable bg-cream p-6 rounded-3xl neo-border shadow-neo-sm transform -rotate-1 hover:-translate-y-2 hover:shadow-neo transition-all duration-300" data-color="#FFFDD0">
+                        <div class="h-48 bg-cream neo-border rounded-2xl shadow-neo mb-6 flex items-center justify-center">
+                            <span class="font-heading text-charcoal text-2xl bg-mint px-3 py-1 rounded neo-border opacity-0 hover:opacity-100 transition-opacity">#FFFDD0</span>
+                        </div>
+                        <div class="border-2 border-charcoal bg-white p-4 rounded-xl h-48">
+                            <h4 class="text-3xl font-heading text-charcoal mb-2">Cream White</h4>
+                            <p class="font-body text-lg font-medium text-charcoal">Creates warmth, simplicity, and visual breathing space. It keeps the palette friendly and inviting rather than overly clinical.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full text-center mb-6">
+                    <h3 class="text-4xl font-heading text-cream bg-charcoal p-4 rounded-xl neo-border inline-block transform -rotate-1">Secondary Colours</h3>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto text-left">
+                    <div class="color-card clickable bg-cream p-4 neo-border rounded-2xl shadow-neo transform rotate-1 hover:-translate-y-2 hover:shadow-neo transition-all duration-300 flex flex-col md:flex-row gap-6 items-center" data-color="#2B2D2F">
+                        <div class="w-32 h-32 flex-shrink-0 bg-charcoal neo-border rounded-full flex items-center justify-center">
+                            <span class="font-heading text-cream text-lg">#2B2D2F</span>
+                        </div>
+                        <div>
+                            <h4 class="text-3xl font-heading text-charcoal mb-2">Penguin Charcoal</h4>
+                            <p class="font-body text-lg font-medium text-charcoal">Provides contrast, structure, and a strong connection to the penguin mascot. It grounds the brighter colours and supports readability.</p>
+                        </div>
+                    </div>
+                    <div class="color-card clickable bg-cream p-4 neo-border rounded-2xl shadow-neo transform -rotate-1 hover:-translate-y-2 hover:shadow-neo transition-all duration-300 flex flex-col md:flex-row gap-6 items-center" data-color="#FF6B35">
+                        <div class="w-32 h-32 flex-shrink-0 bg-orange neo-border rounded-full flex items-center justify-center">
+                            <span class="font-heading text-charcoal text-lg">#FF6B35</span>
+                        </div>
+                        <div>
+                            <h4 class="text-3xl font-heading text-charcoal mb-2">Playful Orange</h4>
+                            <p class="font-body text-lg font-medium text-charcoal">Adds warmth, enthusiasm, and a spark of creativity. It works well as an accent colour for highlights, calls to action, and playful brand moments.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Typography (Untouched v13 logic) -->
+        <section id="typography" class="section-box obs-section bg-orange text-cream relative overflow-visible md:overflow-hidden">
+            <div class="absolute top-10 right-10 w-48 h-48 animate-wiggle z-0 opacity-50 pointer-events-none">
+                <img src="Brand Mascot.png" alt="PengU Mascot" class="w-full h-full object-contain">
+            </div>
+            
+            <div class="absolute bottom-10 left-10 w-32 h-32 animate-float z-0 pointer-events-none hidden md:block">
+                <img src="Brand Mascot.png" alt="PengU Mascot" class="w-full h-full object-contain transform -scale-x-100">
+            </div>
+
+            <div class="w-full text-center mb-12 relative z-10">
+                <h2 class="anim-target anim-hidden text-5xl md:text-7xl font-heading text-charcoal bg-mint inline-block px-6 py-2 neo-border rounded-2xl transform -rotate-1 shadow-neo">Typography</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 relative z-10">
+                <div class="typo-card clickable bg-cream text-charcoal p-8 neo-border rounded-3xl shadow-neo transform rotate-2 hover:-translate-y-2 hover:shadow-neo-hover transition-all duration-300">
+                    <div class="text-6xl md:text-8xl font-heading mb-4 text-orange text-center">Aa</div>
+                    <h3 class="text-4xl font-heading mb-4 text-center">DynaPuff</h3>
+                    <div class="text-center"><div class="bg-charcoal text-mint p-2 neo-border mb-4 font-heading text-xl inline-block">Heading Font</div></div>
+                    <p class="typo-desc text-xl font-body font-medium h-32" data-text="DynaPuff’s rounded, playful style captures the cheerful personality of the penguin mascot, making headlines feel energetic, creative, and memorable."></p>
+                    <div class="mt-6 font-heading text-3xl break-all text-center">
+                        ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789!@#$%&
+                    </div>
+                </div>
+
+                <div class="typo-card clickable bg-charcoal text-cream p-8 neo-border rounded-3xl shadow-neo transform -rotate-2 hover:-translate-y-2 hover:shadow-neo-hover transition-all duration-300">
+                    <div class="text-6xl md:text-8xl font-body font-bold mb-4 text-sunny text-center">Aa</div>
+                    <h3 class="text-4xl font-body font-bold mb-4 text-center">Fredoka</h3>
+                    <div class="text-center"><div class="bg-mint text-charcoal p-2 neo-border mb-4 font-heading text-xl inline-block">Body Font</div></div>
+                    <p class="typo-desc text-xl font-body font-medium h-32" data-text="Fredoka’s clean, rounded forms offer easy readability with a friendly feel, balancing the playful headings while keeping communication warm and approachable."></p>
+                    <div class="mt-6 font-body font-medium text-2xl break-all text-center">
+                        ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789!@#$%&
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Target Audience (Enhanced to v12 Encircling Quad Structure + Popups) -->
+        <section id="target-audience" class="section-box obs-section bg-pattern-stripes">
+            <div class="w-full text-center mb-8 relative z-20">
+                <h2 class="anim-target anim-hidden text-5xl md:text-7xl font-heading text-cream bg-charcoal inline-block px-6 py-2 neo-border rounded-2xl transform rotate-1 shadow-neo">Target Audience</h2>
+            </div>
+            
+            <div class="w-full text-center mb-12 relative z-20">
+                <h3 class="anim-target anim-hidden text-3xl md:text-5xl font-heading text-orange bg-sunny neo-border py-4 px-8 inline-block rounded-xl transform -rotate-1 shadow-neo-sm">College students, young working professionals, young households</h3>
+            </div>
+            
+            <!-- Encircling Quad Grid Structure -->
+            <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-8 items-center min-h-[500px] mb-12">
+                
+                <!-- Left Quadrants -->
+                <div class="flex flex-col gap-6 md:order-1 order-2 w-full max-w-sm ml-auto">
+                    <!-- Age Bracket (Click to focus) -->
+                    <div class="aud-card clickable bg-mint p-6 neo-border rounded-2xl shadow-neo-sm transform rotate-1 hover:-translate-y-2 hover:shadow-neo transition-all opacity-0 flex flex-col items-center text-center group cursor-pointer" data-anim-delay="200">
+                        <h4 class="font-heading text-2xl text-charcoal mb-4 border-b-2 border-charcoal pb-1 inline-block">Age</h4>
+                        <div class="relative w-24 h-24 mb-2">
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(43,45,47,0.2)" stroke-width="4"/>
+                                <path id="age-ring" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#2B2D2F" stroke-width="4" stroke-dasharray="0 100"/>
+                            </svg>
+                            <span class="absolute inset-0 flex items-center justify-center font-heading text-xl text-charcoal">18-35</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Interests Bracket (Click to focus) -->
+                    <div class="aud-card clickable bg-orange p-6 neo-border rounded-2xl shadow-neo-sm transform -rotate-1 hover:-translate-y-2 hover:shadow-neo transition-all opacity-0 cursor-pointer" data-anim-delay="400">
+                        <div class="text-center w-full"><h4 class="font-heading text-2xl text-cream mb-4 border-b-2 border-cream pb-1 inline-block">Interests</h4></div>
+                        <div class="flex flex-wrap gap-2 justify-center">
+                            <span class="bg-cream text-charcoal px-3 py-1 rounded-lg neo-border font-body font-bold text-sm">Cooking 🍳</span>
+                            <span class="bg-cream text-charcoal px-3 py-1 rounded-lg neo-border font-body font-bold text-sm">Experimenting 🧪</span>
+                            <span class="bg-cream text-charcoal px-3 py-1 rounded-lg neo-border font-body font-bold text-sm">Creativity 🎨</span>
+                            <span class="bg-cream text-charcoal px-3 py-1 rounded-lg neo-border font-body font-bold text-sm">Self-expression ✨</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Central Mascot (v12 style with yellow glow) -->
+                <div class="flex justify-center items-center md:order-2 order-1 relative w-full h-64 md:h-96">
+                    <div class="absolute w-64 h-64 bg-sunny rounded-full opacity-60 blur-3xl z-0 animate-pulse"></div>
+                    <img id="audience-mascot" src="Brand Mascot.png" alt="PengU Mascot" class="w-64 h-64 md:w-96 md:h-96 object-contain transform scale-0 z-10 hover:scale-105 transition-transform duration-500">
+                </div>
+
+                <!-- Right Quadrants -->
+                <div class="flex flex-col gap-6 md:order-3 order-3 w-full max-w-sm mr-auto">
+                    <!-- Lifestyle Bracket (Click to focus) -->
+                    <div class="aud-card clickable bg-sunny p-6 neo-border rounded-2xl shadow-neo-sm transform -rotate-2 hover:-translate-y-2 hover:shadow-neo transition-all opacity-0 cursor-pointer" data-anim-delay="300">
+                        <div class="text-center w-full"><h4 class="font-heading text-2xl text-charcoal mb-4 border-b-2 border-charcoal pb-1 inline-block">Lifestyle</h4></div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="bg-charcoal text-mint px-2 py-2 rounded-lg neo-border font-body font-bold text-sm text-center">Expressive</div>
+                            <div class="bg-charcoal text-mint px-2 py-2 rounded-lg neo-border font-body font-bold text-sm text-center">Curious</div>
+                            <div class="bg-charcoal text-mint px-2 py-2 rounded-lg neo-border font-body font-bold text-sm text-center">Social</div>
+                            <div class="bg-charcoal text-mint px-2 py-2 rounded-lg neo-border font-body font-bold text-sm text-center">Open to new</div>
+                        </div>
+                        <p class="font-body text-sm font-bold text-charcoal mt-4 text-center">Enjoy adding personality to everyday experiences.</p>
+                    </div>
+
+                    <!-- Purchasing Bracket (Click to focus) -->
+                    <div class="aud-card clickable bg-charcoal p-6 neo-border rounded-2xl shadow-neo-sm transform rotate-2 hover:-translate-y-2 hover:shadow-neo transition-all opacity-0 cursor-pointer" data-anim-delay="500">
+                        <div class="text-center w-full"><h4 class="font-heading text-2xl text-mint mb-4 border-b-2 border-mint pb-1 inline-block">Purchasing</h4></div>
+                        <p class="font-body text-sm font-bold text-cream text-center mb-3">Drawn to products that are:</p>
+                        <div class="w-full bg-cream h-6 rounded-full neo-border overflow-hidden relative flex">
+                            <div id="purchasing-bar" class="h-full bg-gradient-to-r from-mint via-sunny to-orange w-0 spectrum-bar-fill absolute top-0 left-0"></div>
+                            <div class="w-full h-full flex justify-between px-2 items-center relative z-10 text-[10px] md:text-xs font-heading text-charcoal uppercase opacity-90 font-bold">
+                                <span>Functional</span><span>Visual</span><span>Playful</span><span>Different</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insight Card -->
+            <div class="bg-cream neo-border p-8 rounded-3xl border-dashed border-4 text-center hover:scale-[1.02] transition-transform duration-300 relative z-10 max-w-4xl mx-auto anim-target anim-hidden">
+                <span class="bg-mint text-charcoal font-heading px-4 py-1 rounded-lg neo-border inline-block -mt-12 mb-4 transform -rotate-2">PengU Audience Insight</span>
+                <p class="font-heading text-2xl text-orange">This audience naturally connects with playful character, creative spirit, and encouragement to experiment attitude of PengUtensils, making everyday cooking more enjoyable and expressive.</p>
+            </div>
+        </section>
+
+        <!-- Product Mockups (Enhanced Titles + v12 3D Tilt) -->
+        <section id="product-mockups" class="section-box obs-section bg-charcoal relative">
+             <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 w-64 h-64 opacity-20 animate-float pointer-events-none">
+                 <img src="Brand Mascot.png" alt="PengU Mascot" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/400x400/transparent/FFFDD0?text=Mascot'">
+             </div>
+
+            <div class="relative z-10">
+                <div class="w-full text-center mb-6">
+                    <h2 class="anim-target anim-hidden text-5xl md:text-7xl font-heading text-charcoal bg-mint inline-block px-6 py-2 neo-border rounded-2xl transform -rotate-2 shadow-neo">Product Mockups</h2>
+                </div>
+                
+                <div class="flex flex-col items-center gap-4 mb-12">
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <span class="anim-target anim-hidden bg-sunny text-charcoal font-heading px-4 py-2 rounded-xl neo-border text-xl transform rotate-1 shadow-neo-sm">PengUtensils = master brand</span>
+                        <span class="anim-target anim-hidden delay-100 bg-orange text-cream font-heading px-4 py-2 rounded-xl neo-border text-xl transform -rotate-1 shadow-neo-sm">Brand Mascot = PengU</span>
+                    </div>
+                    <div class="anim-target anim-hidden delay-200 bg-cream text-charcoal font-heading px-6 py-3 rounded-2xl neo-border text-2xl transform rotate-2 shadow-neo-sm border-dashed border-4">
+                        <span>PengU</span> + <span>Product</span>
+                    </div>
+                </div>
+
+                <!-- High Visibility Title -->
+                <div class="w-full text-center mb-10 anim-target anim-hidden">
+                    <div class="inline-block bg-charcoal p-4 px-8 rounded-2xl neo-border shadow-neo transform -rotate-1">
+                        <h3 class="text-4xl md:text-5xl font-heading text-sunny m-0">Current Product</h3>
+                    </div>
+                </div>
+                
+                <div id="hero-product" class="anim-target anim-hidden bg-cream p-8 md:p-12 neo-border rounded-[2rem] shadow-neo mb-16 flex flex-col md:flex-row gap-12 items-center justify-center transform rotate-1">
+                    <div class="relative flex-shrink-0">
+                        <!-- Anti-clockwise smooth rotation applied to image directly -->
+                        <div class="w-72 h-72 md:w-96 md:h-96 bg-mint neo-border rounded-full flex items-center justify-center relative overflow-hidden animate-float">
+                            <div class="absolute inset-0 bg-pattern-dots opacity-30"></div>
+                            <img src="PengU Egg Seperator.png" alt="PengU Egg Separator" class="w-full h-full object-cover relative z-10 animate-anti-spin" onerror="this.src='https://placehold.co/400x400/45E3B3/2B2D2F?text=Egg+Separator'">
+                        </div>
+                    </div>
+                    <div class="text-center md:text-left flex flex-col items-center md:items-start">
+                        <h4 class="text-5xl md:text-6xl font-heading text-charcoal mb-4">PengU egg separator</h4>
+                        <p class="text-3xl font-body font-bold text-cream bg-orange inline-block px-6 py-3 rounded-xl neo-border transform -rotate-2 mt-4 shadow-neo">Egg-cellent must be fun!</p>
+                    </div>
+                </div>
+
+                <!-- High Visibility Title -->
+                <div class="w-full text-center mb-10 mt-10 anim-target anim-hidden">
+                    <div class="inline-block bg-charcoal p-4 px-8 rounded-2xl neo-border shadow-neo transform rotate-1">
+                        <h3 class="text-4xl md:text-5xl font-heading text-mint m-0">Future Products</h3>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-10 lg:px-20 anim-target anim-hidden">
+                    <!-- Interactive Ladle with 3D tracking tilt -->
+                    <div class="tilt-card clickable bg-cream p-8 neo-border rounded-[2rem] shadow-neo flex flex-col items-center text-center group cursor-pointer">
+                        <div class="w-64 h-64 bg-orange neo-border rounded-3xl flex items-center justify-center mb-6 shadow-neo relative overflow-hidden group-hover:bg-sunny transition-colors duration-300">
+                            <div class="absolute inset-0 bg-pattern-checkers opacity-20"></div>
+                            <img src="PengU Ladle.png" alt="PengU Ladle" class="w-full h-full object-cover relative z-10" onerror="this.src='https://placehold.co/400x400/FF6B35/2B2D2F?text=Ladle'">
+                        </div>
+                        <h4 class="text-4xl font-heading text-charcoal mb-2 group-hover:text-orange transition-colors">PengU Ladle</h4>
+                        <p class="text-xl font-body font-bold text-charcoal bg-sunny inline-block px-4 py-2 rounded-lg neo-border transform rotate-2">Scoop it with a smile</p>
+                    </div>
+
+                    <!-- Interactive Teapot with 3D tracking tilt -->
+                    <div class="tilt-card clickable bg-cream p-8 neo-border rounded-[2rem] shadow-neo flex flex-col items-center text-center group cursor-pointer">
+                        <div class="w-64 h-64 bg-sunny neo-border rounded-[3rem] flex items-center justify-center mb-6 shadow-neo relative overflow-hidden group-hover:bg-mint transition-colors duration-300">
+                             <div class="absolute inset-0 bg-pattern-stripes opacity-20"></div>
+                             <img src="PengU Teapot.png" alt="PengU Teapot" class="w-full h-full object-cover relative z-10" onerror="this.src='https://placehold.co/400x400/FFD214/2B2D2F?text=Teapot'">
+                        </div>
+                        <h4 class="text-4xl font-heading text-charcoal mb-2 group-hover:text-mint transition-colors">PengU Teapot</h4>
+                        <p class="text-xl font-body font-bold text-charcoal bg-mint inline-block px-4 py-2 rounded-lg neo-border transform -rotate-2">Waddle you brew today?</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Feedback (Untouched v13 logic w/ v12 restoration tags) -->
+        <section id="contact" class="section-box obs-section bg-mint text-charcoal text-center bg-pattern-footprints">
+            <h2 class="anim-target anim-hidden text-5xl md:text-7xl font-heading text-cream mb-6 bg-charcoal inline-block px-6 py-2 neo-border rounded-2xl transform rotate-1 shadow-neo">Say Hello!</h2>
+            
+            <div class="max-w-2xl mx-auto bg-cream p-6 neo-border rounded-2xl shadow-neo mb-8 transform -rotate-1 hover:rotate-0 transition-transform">
+                <p class="text-2xl font-body font-bold">Got questions, feedback, or just want to waddle together?</p>
+            </div>
+            
+            <a href="mailto:hello@pengutensils.com" class="clickable inline-block bg-orange text-cream font-heading text-3xl px-8 py-4 neo-border rounded-full shadow-neo transform hover:scale-110 hover:-rotate-3 transition-transform duration-300 mb-12">
+                Contact PengUtensils
+            </a>
+
+            <!-- Interactive Feedback (V12 Restoration) -->
+            <div id="feedback-area" class="max-w-md mx-auto bg-white neo-border p-6 rounded-3xl relative z-10">
+                <p class="font-heading text-xl mb-4 text-charcoal">How do you feel about PengUtensils?</p>
+                <div class="flex justify-center gap-6 mb-4">
+                    <button class="clickable reaction-btn text-5xl hover:scale-125 transform transition-transform opacity-0 translate-y-4" data-msg="We'll waddle harder!">😐</button>
+                    <button class="clickable reaction-btn text-5xl hover:scale-125 transform transition-transform opacity-0 translate-y-4" data-msg="That's a happy waddle!">🙂</button>
+                    <button class="clickable reaction-btn text-5xl hover:scale-125 transform transition-transform opacity-0 translate-y-4" data-msg="EGG-CELLENT!">🤩</button>
+                </div>
+                <div class="h-10 flex items-center justify-center">
+                    <p id="reaction-response" class="font-body font-bold text-xl text-orange typing-cursor"></p>
+                </div>
+            </div>
+
+            <!-- Mascot Footer -->
+            <div class="mt-8 flex justify-center relative h-64 overflow-hidden">
+                <div id="contact-mascot" class="w-64 h-64 absolute bottom-[-300px] transition-transform duration-700 ease-out">
+                     <img src="Brand Mascot.png" alt="PengU Mascot" class="w-full h-full object-contain">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-charcoal text-cream text-center py-6 font-body font-bold border-t-8 border-orange relative z-50">
+        &copy; 2026 PengUtensils. Let's Waddle Together!
+    </footer>
+
+    <script>
+        // --- Web Audio API: Penguin Peep Sound ---
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playPeep() {
+            if (!audioCtx) return;
+            const t = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const freq = 1200 + Math.random() * 400; 
+            osc.type = 'sine'; 
+            osc.frequency.setValueAtTime(freq, t);
+            osc.frequency.exponentialRampToValueAtTime(freq * 0.5, t + 0.1);
+            gain.gain.setValueAtTime(0, t);
+            gain.gain.linearRampToValueAtTime(0.15, t + 0.02); 
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 0.15);
+        }
+
+        // --- Custom Cursor ---
+        const cursorDot = document.getElementById('custom-cursor-dot');
+        const cursorRing = document.getElementById('custom-cursor-ring');
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let ringX = mouseX;
+        let ringY = mouseY;
+        
+        function updateCursor() {
+            cursorDot.style.left = mouseX + 'px';
+            cursorDot.style.top = mouseY + 'px';
+            ringX += (mouseX - ringX) * 0.5;
+            ringY += (mouseY - ringY) * 0.5;
+            cursorRing.style.left = ringX + 'px';
+            cursorRing.style.top = ringY + 'px';
+            requestAnimationFrame(updateCursor);
+        }
+        
+        // --- Global Interactions ---
+        document.addEventListener('DOMContentLoaded', () => {
+            document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+            requestAnimationFrame(updateCursor);
+            
+            document.querySelectorAll('a, button, .clickable, .menu-circle, .bp-card, .aud-card, .tilt-card').forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+            });
+            
+            document.addEventListener('mousedown', () => document.body.classList.add('cursor-click'));
+            document.addEventListener('mouseup', () => document.body.classList.remove('cursor-click'));
+            
+            document.body.addEventListener('click', (e) => {
+                initAudio();
+                const interactable = e.target.closest('a, button, .clickable, .menu-circle, .bp-card, .aud-card, .tilt-card, .typo-card');
+                if (interactable && !e.peepPlayed) {
+                    playPeep();
+                    e.peepPlayed = true; 
+                }
+            });
+
+            // Intro Video
+            const introOverlay = document.getElementById('intro-overlay');
+            const body = document.body;
+            const introVideo = document.getElementById('intro-video');
+            const exitIntro = () => {
+                if (introOverlay) {
+                    introOverlay.classList.add('intro-exit');
+                    body.classList.remove('locked');
+                    setTimeout(() => introOverlay.remove(), 800); 
+                }
+            };
+            if (introVideo) {
+                introVideo.addEventListener('ended', exitIntro);
+                introVideo.addEventListener('error', exitIntro);
+                setTimeout(exitIntro, 6000); 
+            } else { setTimeout(exitIntro, 2500); }
+
+            // Vertical Sidebar
+            const sidebar = document.getElementById('vertical-sidebar');
+            const menuSection = document.getElementById('menu-section');
+            if (sidebar && menuSection) {
+                const sbObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting && window.scrollY > (menuSection.offsetTop + menuSection.offsetHeight * 0.5)) {
+                            sidebar.classList.remove('opacity-0', 'pointer-events-none', 'translate-x-[150%]');
+                        } else {
+                            sidebar.classList.add('opacity-0', 'pointer-events-none', 'translate-x-[150%]');
+                        }
+                    });
+                }, { threshold: 0.1 });
+                sbObserver.observe(menuSection);
+            }
+
+            // --- Hero Mascot Hover Logic (v12 restoration) ---
+            const heroBrandBox = document.getElementById('hero-brand-box');
+            const leftMascot = document.getElementById('hero-mascot-left');
+            const rightMascot = document.getElementById('hero-mascot-right');
+            let isRoaming = false;
+            
+            if(heroBrandBox && leftMascot && rightMascot) {
+                heroBrandBox.addEventListener('mouseenter', () => {
+                    if(isRoaming) return;
+                    isRoaming = true;
+                    leftMascot.classList.remove('animate-wiggle');
+                    rightMascot.classList.remove('animate-wiggle');
+                    
+                    // Force reflow
+                    void leftMascot.offsetWidth;
+                    void rightMascot.offsetWidth;
+
+                    leftMascot.classList.add('animate-roam-left');
+                    rightMascot.classList.add('animate-roam-right');
+                    
+                    setTimeout(() => {
+                        leftMascot.classList.remove('animate-roam-left');
+                        rightMascot.classList.remove('animate-roam-right');
+                        leftMascot.classList.add('animate-wiggle');
+                        rightMascot.classList.add('animate-wiggle');
+                        isRoaming = false;
+                    }, 3000);
+                });
+            }
+
+            // --- Typewriter Helper ---
+            function typeText(element, speed = 30) {
+                if (element.dataset.typed === "true") return;
+                element.dataset.typed = "true";
+                const text = element.getAttribute('data-text') || element.textContent;
+                element.textContent = '';
+                element.classList.add('typing-cursor');
+                let i = 0;
+                function type() {
+                    if (i < text.length) {
+                        element.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(type, speed);
+                    } else {
+                        setTimeout(() => element.classList.remove('typing-cursor'), 1500);
+                    }
+                }
+                type();
+            }
+
+            // --- Reusable Intersection Observers System ---
+            let brandStorySession = 0;
+            const repeatableObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const section = entry.target;
+                    
+                    if (entry.isIntersecting) {
+                        // Enter State: Generic reveal
+                        section.querySelectorAll('.anim-target').forEach(el => {
+                            el.classList.add('anim-visible');
+                        });
+
+                        // Section specific triggering
+                        if (section.id === 'brand-story') {
+                            const p1 = document.getElementById('bs-p1');
+                            const p2 = document.getElementById('bs-p2');
+                            const p3Box = document.getElementById('bs-p3-box');
+                            const p3Prefix = document.getElementById('bs-p3-prefix');
+                            const p3 = document.getElementById('bs-p3');
+                            
+                            brandStorySession = Date.now();
+                            const sid = brandStorySession;
+                            
+                            p1.innerHTML = ''; p2.innerHTML = ''; p3.innerHTML = '';
+                            p1.dataset.typed = "false"; p2.dataset.typed = "false"; p3.dataset.typed = "false";
+                            p3Prefix.classList.add('hidden');
+                            
+                            const runStory = async () => {
+                                const typeP = (el, text) => new Promise(res => {
+                                    el.innerHTML = ''; el.classList.add('typing-cursor');
+                                    let i = 0;
+                                    const step = () => {
+                                        if (brandStorySession !== sid) { el.classList.remove('typing-cursor'); return res(false); }
+                                        if (i < text.length) { el.innerHTML += text.charAt(i); i++; setTimeout(step, 25); } 
+                                        else { setTimeout(() => el.classList.remove('typing-cursor'), 500); res(true); }
+                                    }; step();
+                                });
+                                if (!(await typeP(p1, p1.dataset.text))) return;
+                                if (!(await typeP(p2, p2.dataset.text))) return;
+                                p3Prefix.classList.remove('hidden');
+                                await typeP(p3, p3.dataset.text);
+                            };
+                            runStory();
+                        }
+                        
+                        if (section.id === 'vision-mission') {
+                            const pLeft = document.getElementById('cv-pengu-left');
+                            const pRight = document.getElementById('cv-pengu-right');
+                            pLeft.classList.remove('waddle-in-left');
+                            pRight.classList.remove('waddle-in-right');
+                            void pLeft.offsetWidth; // force reflow
+                            pLeft.classList.add('waddle-in-left');
+                            pRight.classList.add('waddle-in-right');
+                            setTimeout(() => { pLeft.classList.add('idle-waddle'); pRight.classList.add('idle-waddle'); }, 1800);
+                        }
+
+                        if (section.id === 'brand-personality') {
+                            section.querySelectorAll('.bp-card').forEach(el => {
+                                el.style.opacity = '1';
+                                const anim = el.getAttribute('data-anim');
+                                const icon = el.querySelector('.bp-icon');
+                                if(anim === 'waddle') icon.classList.add('animate-modal-waddle');
+                                if(anim === 'pop') icon.classList.add('animate-pop-burst');
+                                if(anim === 'draw') {
+                                    icon.classList.add('animate-wiggle');
+                                    el.querySelector('.doodle-line').style.opacity = '1';
+                                }
+                            });
+                        }
+
+                        if (section.id === 'typography') {
+                            section.querySelectorAll('.typo-desc').forEach(el => {
+                                el.dataset.typed = "false";
+                                typeText(el, 25);
+                            });
+                        }
+
+                        if (section.id === 'target-audience') {
+                            const mascot = document.getElementById('audience-mascot');
+                            if(mascot) {
+                                mascot.style.transform = 'scale(1)';
+                                mascot.classList.add('animate-modal-bounce');
+                            }
+                            section.querySelectorAll('.aud-card').forEach(c => {
+                                const delay = parseInt(c.getAttribute('data-anim-delay') || '0');
+                                setTimeout(() => {
+                                    c.style.opacity = '1';
+                                    c.classList.add('animate-modal-bounce');
+                                }, delay);
+                            });
+                            setTimeout(() => document.getElementById('age-ring').classList.add('animate-ring'), 800);
+                            setTimeout(() => document.getElementById('purchasing-bar').style.width = '100%', 1000);
+                        }
+                        
+                        if (section.id === 'contact') {
+                            const btns = document.querySelectorAll('.reaction-btn');
+                            btns.forEach((btn, i) => {
+                                setTimeout(() => {
+                                    btn.style.opacity = '1';
+                                    btn.style.transform = 'translateY(0)';
+                                }, i * 150);
+                            });
+                            const mascot = document.getElementById('contact-mascot');
+                            setTimeout(() => {
+                                mascot.style.transform = 'translateY(-300px)';
+                                setTimeout(() => mascot.firstElementChild.classList.add('animate-modal-bounce'), 700);
+                            }, 500);
+                        }
+
+                    } else {
+                        // Leave State: Reset
+                        section.querySelectorAll('.anim-target').forEach(el => {
+                            el.classList.remove('anim-visible');
+                        });
+                        
+                        if (section.id === 'brand-story') brandStorySession = 0; 
+                        
+                        if (section.id === 'vision-mission') {
+                            const pLeft = document.getElementById('cv-pengu-left');
+                            const pRight = document.getElementById('cv-pengu-right');
+                            pLeft.classList.remove('waddle-in-left', 'idle-waddle');
+                            pRight.classList.remove('waddle-in-right', 'idle-waddle');
+                        }
+
+                        if (section.id === 'brand-personality') {
+                            section.querySelectorAll('.bp-card').forEach(el => {
+                                el.style.opacity = '0';
+                                const icon = el.querySelector('.bp-icon');
+                                icon.classList.remove('animate-modal-waddle', 'animate-pop-burst', 'animate-wiggle');
+                                const doodle = el.querySelector('.doodle-line');
+                                if(doodle) doodle.style.opacity = '0';
+                            });
+                        }
+                        
+                        if (section.id === 'target-audience') {
+                            const mascot = document.getElementById('audience-mascot');
+                            if(mascot) { mascot.style.transform = 'scale(0)'; mascot.classList.remove('animate-modal-bounce'); }
+                            section.querySelectorAll('.aud-card').forEach(c => {
+                                c.style.opacity = '0';
+                                c.classList.remove('animate-modal-bounce');
+                            });
+                            document.getElementById('age-ring').classList.remove('animate-ring');
+                            document.getElementById('purchasing-bar').style.width = '0';
+                        }
+                        
+                        if (section.id === 'contact') {
+                            document.getElementById('contact-mascot').style.transform = 'translateY(0)';
+                        }
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.obs-section').forEach(sec => repeatableObserver.observe(sec));
+
+            // --- Colour Palette Logic ---
+            const cpCards = document.querySelectorAll('.color-card');
+            const cpSection = document.getElementById('color-palette');
+            cpCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const color = this.getAttribute('data-color');
+                    cpSection.style.backgroundColor = color;
+                });
+            });
+
+            // --- Shared Click-to-Focus Logic (Typography & Audience Brackets) ---
+            const focusCards = document.querySelectorAll('.typo-card, .aud-card');
+            focusCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if(this.classList.contains('typo-focus-active')) {
+                        this.classList.remove('typo-focus-active');
+                        if(document.querySelectorAll('.typo-focus-active').length === 0 && !document.getElementById('global-modal-overlay').classList.contains('opacity-100')) {
+                            document.body.classList.remove('locked');
+                        }
+                    } else {
+                        // Close others
+                        focusCards.forEach(c => c.classList.remove('typo-focus-active'));
+                        this.classList.add('typo-focus-active');
+                        document.body.classList.add('locked');
+                    }
+                });
+            });
+            
+            // Close focus when clicking outside
+            document.addEventListener('click', (e) => {
+                if(!e.target.closest('.typo-card') && !e.target.closest('.aud-card')) {
+                    focusCards.forEach(c => c.classList.remove('typo-focus-active'));
+                    if(!document.getElementById('global-modal-overlay').classList.contains('opacity-100')) {
+                        document.body.classList.remove('locked');
+                    }
+                }
+            });
+
+            // --- Product Mockups 3D Tilt (v12 tracking) ---
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -10;
+                    const rotateY = ((x - centerX) / centerX) * 10;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+                });
+            });
+
+            // --- Reaction Buttons (v12 data-msg triggering) ---
+            const reactionText = document.getElementById('reaction-response');
+            document.querySelectorAll('.reaction-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const msg = this.getAttribute('data-msg');
+                    reactionText.setAttribute('data-text', msg);
+                    reactionText.dataset.typed = "false";
+                    typeText(reactionText, 50);
+                });
+            });
+        });
+
+        // --- Generic Modals Logic ---
+        function openModal(id, animationType = null) {
+            const overlay = document.getElementById('global-modal-overlay');
+            const modal = document.getElementById(id);
+            
+            document.querySelectorAll('[id^="modal-"]').forEach(m => {
+                m.classList.add('hidden');
+                m.classList.remove('animate-modal-bounce', 'animate-modal-waddle');
+            });
+            
+            overlay.classList.remove('hidden', 'pointer-events-none');
+            setTimeout(() => overlay.classList.add('opacity-100'), 10);
+            document.body.classList.add('locked');
+            
+            modal.classList.remove('hidden');
+            if(animationType === 'bounce') modal.classList.add('animate-modal-bounce');
+            else if(animationType === 'waddle') modal.classList.add('animate-modal-waddle');
+            else modal.classList.add('animate-modal-bounce');
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById('global-modal-overlay');
+            overlay.classList.remove('opacity-100');
+            overlay.classList.add('pointer-events-none');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                document.querySelectorAll('[id^="modal-"]').forEach(m => m.classList.add('hidden'));
+                if(document.querySelectorAll('.typo-focus-active').length === 0) {
+                    document.body.classList.remove('locked');
+                }
+            }, 300);
+        }
+
+        document.querySelectorAll('.modal-close').forEach(btn => {
+            btn.addEventListener('click', (e) => { e.stopPropagation(); closeModal(); });
+        });
+        document.getElementById('global-modal-overlay').addEventListener('click', (e) => {
+            if(e.target.id === 'global-modal-overlay' || e.target.closest('#modal-logo')) {
+                closeModal();
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'Escape') {
+                closeModal();
+                document.querySelectorAll('.typo-focus-active').forEach(c => {
+                    c.classList.remove('typo-focus-active');
+                    document.body.classList.remove('locked');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
